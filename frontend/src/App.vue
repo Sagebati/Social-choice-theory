@@ -120,9 +120,8 @@ function cycleTheme() {
   position: sticky;
   top: 0;
   z-index: 10;
-  background: color-mix(in srgb, var(--page) 88%, transparent);
-  backdrop-filter: blur(8px);
-  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  border-bottom: 2px solid var(--line);
 }
 
 .inner {
@@ -137,11 +136,18 @@ function cycleTheme() {
 .brand {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.55rem;
+  font-family: var(--display);
+  font-size: 1.15rem;
   font-weight: 800;
   text-decoration: none;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
   white-space: nowrap;
+}
+
+.brand svg circle {
+  stroke: var(--line);
+  stroke-width: 1.6;
 }
 
 .links {
@@ -154,12 +160,16 @@ function cycleTheme() {
 
 .links a {
   text-decoration: none;
-  font-weight: 600;
-  font-size: 0.92rem;
+  font-weight: 700;
+  font-size: 0.95rem;
   color: var(--ink-2);
-  padding: 0.3rem 0.65rem;
+  padding: 0.4rem 0.9rem;
   border-radius: 999px;
   white-space: nowrap;
+}
+
+.links a:hover {
+  background: var(--surface-2);
 }
 
 .links a.router-link-active,
@@ -210,12 +220,12 @@ function cycleTheme() {
   max-width: 1180px;
   margin: 0 auto;
   padding: 1rem 1rem 2rem;
-  border-top: 1px solid var(--grid);
+  border-top: 2px solid var(--line);
 }
 
 .langs {
   display: flex;
-  border: 1px solid var(--border);
+  border: 2px solid var(--line);
   border-radius: 999px;
   overflow: hidden;
   flex: none;
@@ -225,10 +235,10 @@ function cycleTheme() {
   border: none;
   background: none;
   font: inherit;
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   font-weight: 700;
   color: var(--ink-2);
-  padding: 0.25em 0.6em;
+  padding: 0.3em 0.7em;
 }
 
 @media (pointer: coarse) {

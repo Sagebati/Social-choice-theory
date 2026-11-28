@@ -315,7 +315,8 @@ const describe = computed(() => {
 
 .bg {
   fill: var(--surface);
-  stroke: var(--border);
+  stroke: var(--line);
+  stroke-width: 2;
 }
 
 .yee rect {
