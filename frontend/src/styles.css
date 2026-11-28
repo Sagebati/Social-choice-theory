@@ -1,22 +1,29 @@
 /* Design tokens. Candidate colours are the validated categorical palette, in a
    fixed order: candidate i always wears --c{i}. */
+/* Design tokens: "Ink & ballots". Stone and paper, drawn over in ink. Candidate
+   colours are the validated categorical palette, in a fixed order: candidate i
+   always wears --c{i}. */
 :root {
   color-scheme: light;
-  --page: #f6f5f1;
-  --surface: #fcfcfb;
-  --surface-2: #f0efeb;
-  --ink: #0b0b0b;
-  --ink-2: #52514e;
-  --muted: #6b6964;
-  --grid: #e1e0d9;
-  --axis: #c3c2b7;
-  --border: rgba(11, 11, 11, 0.1);
-  --shadow: 0 1px 2px rgba(11, 11, 11, 0.06), 0 8px 24px rgba(11, 11, 11, 0.06);
+  --page: #eef0ec;
+  --surface: #fafbf8;
+  --surface-2: #e3e6e0;
+  --ink: #10161f;
+  --ink-2: #3e4652;
+  --muted: #5a626e;
+  --grid: #d6dad2;
+  --axis: #a3aaa2;
+  --border: rgba(16, 22, 31, 0.16);
+  /* The ink outline and the hard offset shadow that buttons and cards wear. */
+  --line: #10161f;
+  --hard: #10161f;
+  --shadow: none;
   --good: #0a7d0a;
-  --good-bg: #e5f4e5;
+  --good-bg: #e2f1e2;
   --bad: #c03333;
-  --bad-bg: #fbe9e9;
-  --warn-bg: #fff4d6;
+  --bad-bg: #f8e6e4;
+  --warn-bg: #fbefcc;
+  --dot: rgba(16, 22, 31, 0.11);
   --c0: #2a78d6;
   --c1: #eb6834;
   --c2: #1baf7a;
@@ -27,35 +34,40 @@
   --c7: #e34948;
   /* Text on a candidate colour: whichever of ink or white contrasts more. */
   --on-c0: #ffffff;
-  --on-c1: #0b0b0b;
-  --on-c2: #0b0b0b;
-  --on-c3: #0b0b0b;
-  --on-c4: #0b0b0b;
+  --on-c1: #10161f;
+  --on-c2: #10161f;
+  --on-c3: #10161f;
+  --on-c4: #10161f;
   --on-c5: #ffffff;
   --on-c6: #ffffff;
-  --on-c7: #0b0b0b;
-  --radius: 14px;
-  --font: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --on-c7: #10161f;
+  --radius: 10px;
+  --font: 'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --display: 'Bricolage Grotesque', var(--font);
 }
 
+/* By night the square is slate and the ink is chalk. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
     color-scheme: dark;
-    --page: #0f0f0e;
-    --surface: #1a1a19;
-    --surface-2: #232321;
-    --ink: #f0efec;
-    --ink-2: #c3c2b7;
-    --muted: #8f8d86;
-    --grid: #2c2c2a;
-    --axis: #383835;
-    --border: rgba(255, 255, 255, 0.1);
-    --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.3);
+    --page: #0e1218;
+    --surface: #171c24;
+    --surface-2: #212833;
+    --ink: #eef0ec;
+    --ink-2: #c4c9c2;
+    --muted: #9aa19a;
+    --grid: #2a313c;
+    --axis: #525b66;
+    --border: rgba(238, 240, 236, 0.16);
+    --line: #c4c9c2;
+    --hard: rgba(0, 0, 0, 0.7);
+    --shadow: none;
     --good: #3fc23f;
     --good-bg: #16301a;
     --bad: #ef6b6b;
     --bad-bg: #3a1c1c;
     --warn-bg: #3a3014;
+    --dot: rgba(238, 240, 236, 0.07);
     --c0: #3987e5;
     --c1: #d95926;
     --c2: #199e70;
@@ -64,34 +76,37 @@
     --c5: #008300;
     --c6: #9085e9;
     --c7: #e66767;
-    --on-c0: #0b0b0b;
-    --on-c1: #0b0b0b;
-    --on-c2: #0b0b0b;
-    --on-c3: #0b0b0b;
-    --on-c4: #0b0b0b;
+    --on-c0: #10161f;
+    --on-c1: #10161f;
+    --on-c2: #10161f;
+    --on-c3: #10161f;
+    --on-c4: #10161f;
     --on-c5: #ffffff;
-    --on-c6: #0b0b0b;
-    --on-c7: #0b0b0b;
+    --on-c6: #10161f;
+    --on-c7: #10161f;
   }
 }
 
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --page: #0f0f0e;
-  --surface: #1a1a19;
-  --surface-2: #232321;
-  --ink: #f0efec;
-  --ink-2: #c3c2b7;
-  --muted: #8f8d86;
-  --grid: #2c2c2a;
-  --axis: #383835;
-  --border: rgba(255, 255, 255, 0.1);
-  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.3);
+  --page: #0e1218;
+  --surface: #171c24;
+  --surface-2: #212833;
+  --ink: #eef0ec;
+  --ink-2: #c4c9c2;
+  --muted: #9aa19a;
+  --grid: #2a313c;
+  --axis: #525b66;
+  --border: rgba(238, 240, 236, 0.16);
+  --line: #c4c9c2;
+  --hard: rgba(0, 0, 0, 0.7);
+  --shadow: none;
   --good: #3fc23f;
   --good-bg: #16301a;
   --bad: #ef6b6b;
   --bad-bg: #3a1c1c;
   --warn-bg: #3a3014;
+  --dot: rgba(238, 240, 236, 0.07);
   --c0: #3987e5;
   --c1: #d95926;
   --c2: #199e70;
@@ -100,14 +115,14 @@
   --c5: #008300;
   --c6: #9085e9;
   --c7: #e66767;
-  --on-c0: #0b0b0b;
-  --on-c1: #0b0b0b;
-  --on-c2: #0b0b0b;
-  --on-c3: #0b0b0b;
-  --on-c4: #0b0b0b;
+  --on-c0: #10161f;
+  --on-c1: #10161f;
+  --on-c2: #10161f;
+  --on-c3: #10161f;
+  --on-c4: #10161f;
   --on-c5: #ffffff;
-  --on-c6: #0b0b0b;
-  --on-c7: #0b0b0b;
+  --on-c6: #10161f;
+  --on-c7: #10161f;
 }
 
 * {
@@ -129,23 +144,26 @@ h1,
 h2,
 h3,
 h4 {
-  line-height: 1.2;
+  font-family: var(--display);
+  font-weight: 800;
+  line-height: 1.15;
   margin: 0 0 0.5em;
   text-wrap: balance;
 }
 
 h1 {
-  font-size: clamp(1.8rem, 4vw, 2.6rem);
-  letter-spacing: -0.02em;
+  font-size: clamp(2rem, 4.4vw, 3rem);
+  letter-spacing: -0.025em;
 }
 
 h2 {
   font-size: clamp(1.4rem, 3vw, 1.9rem);
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
 }
 
 h3 {
-  font-size: 1.15rem;
+  font-size: 1.2rem;
+  letter-spacing: -0.01em;
 }
 
 p {
@@ -164,30 +182,41 @@ button {
   cursor: pointer;
 }
 
+/* Buttons are drawn in ink and stand off the page on a hard shadow; pressed,
+   they sit down on it. */
 .btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.4em;
-  border: 1px solid var(--border);
+  border: 2px solid var(--line);
   background: var(--surface);
-  border-radius: 999px;
-  padding: 0.45em 1em;
-  font-weight: 600;
+  color: var(--ink);
+  border-radius: 6px;
+  padding: 0.45em 1.05em;
+  font-weight: 700;
   font-size: 0.95rem;
-  transition: background 0.15s, transform 0.1s;
+  line-height: 1.25;
+  text-decoration: none;
+  box-shadow: 3px 3px 0 var(--hard);
+  transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.15s;
 }
 
 .btn:hover {
-  background: var(--surface-2);
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--hard);
 }
 
 .btn:active {
-  transform: translateY(1px);
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--hard);
 }
 
 .btn:disabled {
   opacity: 0.45;
   cursor: not-allowed;
+  transform: none;
+  box-shadow: 3px 3px 0 var(--hard);
 }
 
 .btn.primary {
@@ -196,13 +225,14 @@ button {
   border-color: var(--ink);
 }
 
-.btn.primary:hover {
-  opacity: 0.88;
+.btn.small {
+  padding: 0.25em 0.8em;
+  font-size: 0.85rem;
+  box-shadow: 2px 2px 0 var(--hard);
 }
 
-.btn.small {
-  padding: 0.2em 0.7em;
-  font-size: 0.85rem;
+.btn.small:hover {
+  box-shadow: 3px 3px 0 var(--hard);
 }
 
 /* On touch screens every control is at least a fingertip (44px) tall. */
@@ -222,12 +252,50 @@ button {
   }
 }
 
+/* A card is a sheet of paper outlined in ink. */
 .card {
   background: var(--surface);
-  border: 1px solid var(--border);
+  border: 2px solid var(--line);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
   padding: 1.25rem;
+}
+
+/* "The problem": ink, with paper-coloured words. */
+.card.ink {
+  background: var(--ink);
+  color: var(--surface);
+  border-color: var(--ink);
+}
+
+/* "Riverton's next idea": a dashed outline on the paving. */
+.card.idea {
+  background: var(--surface-2);
+  border-style: dashed;
+}
+
+/* The town square's paving: stone with a fine grid of dots. */
+.paving {
+  background-color: var(--surface-2);
+  background-image: radial-gradient(var(--dot) 1px, transparent 1.5px);
+  background-size: 18px 18px;
+}
+
+/* A lesson, stamped on: a tilted ink frame in capitals. */
+.rubber-stamp {
+  display: inline-block;
+  border: 3px solid currentColor;
+  padding: 0.15em 0.6em;
+  transform: rotate(-6deg);
+  font-family: var(--display);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+
+.rubber-stamp.bad {
+  color: var(--bad);
 }
 
 .muted {
@@ -240,10 +308,10 @@ button {
 
 .eyebrow {
   text-transform: uppercase;
-  letter-spacing: 0.08em;
-  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  font-size: 0.78rem;
   font-weight: 700;
-  color: var(--muted);
+  color: var(--ink-2);
   margin-bottom: 0.4em;
 }
 
@@ -262,11 +330,12 @@ button {
 
 .pill {
   display: inline-block;
-  padding: 0.1em 0.6em;
+  padding: 0.05em 0.6em;
+  border: 1.5px solid currentColor;
   border-radius: 999px;
   font-size: 0.8rem;
-  font-weight: 600;
-  background: var(--surface-2);
+  font-weight: 700;
+  background: var(--surface);
   color: var(--ink-2);
 }
 
@@ -281,7 +350,8 @@ button {
 }
 
 .notice {
-  border-radius: 10px;
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
   padding: 0.6rem 0.85rem;
   background: var(--warn-bg);
   font-size: 0.92rem;
@@ -304,17 +374,10 @@ button {
   cursor: not-allowed;
 }
 
-.btn[aria-disabled='true']:hover {
-  background: var(--surface);
-}
-
+.btn[aria-disabled='true']:hover,
 .btn[aria-disabled='true']:active {
   transform: none;
-}
-
-.btn.primary[aria-disabled='true']:hover {
-  background: var(--ink);
-  opacity: 0.45;
+  box-shadow: 3px 3px 0 var(--hard);
 }
 
 input[type='range'] {
@@ -322,11 +385,16 @@ input[type='range'] {
   accent-color: var(--ink);
 }
 
+input[type='checkbox'],
+input[type='radio'] {
+  accent-color: var(--ink);
+}
+
 select {
   font: inherit;
   padding: 0.3em 0.5em;
-  border-radius: 8px;
-  border: 1px solid var(--border);
+  border-radius: 6px;
+  border: 2px solid var(--line);
   background: var(--surface);
   color: var(--ink);
 }
@@ -345,8 +413,8 @@ table {
 }
 
 :focus-visible {
-  outline: 2px solid var(--c0);
-  outline-offset: 2px;
+  outline: 3px solid var(--c0);
+  outline-offset: 3px;
 }
 
 @media (prefers-reduced-motion: reduce) {

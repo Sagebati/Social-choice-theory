@@ -217,7 +217,11 @@ export class TownStage {
     const defs = el('defs', {}, svg)
     const marker = el('marker', { id: 'stage-arrow', viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto-start-reverse' }, defs)
     el('path', { d: 'M0,0 L10,5 L0,10 z', class: 'arrowhead' }, marker)
-    this.ground = el('rect', { class: 'ground fade', x: g.ground.x, y: g.ground.y, width: g.ground.w, height: g.ground.h }, svg)
+    // The square's paving: stone with a fine grid of dots.
+    const paving = el('pattern', { id: 'stage-paving', width: 18, height: 18, patternUnits: 'userSpaceOnUse' }, defs)
+    el('rect', { width: 18, height: 18, class: 'paving-stone' }, paving)
+    el('circle', { cx: 9, cy: 9, r: 1.2, class: 'paving-dot' }, paving)
+    this.ground = el('rect', { class: 'ground fade', fill: 'url(#stage-paving)', x: g.ground.x, y: g.ground.y, width: g.ground.w, height: g.ground.h }, svg)
     const faded = new Set(['cards', 'labels', ...DIMMED])
     for (const id of ['machine', 'notes', 'cards', 'crowd', 'labels', 'items', 'coins', 'crownLayer', 'stamps', 'bubbles', 'thought', 'picks']) {
       this.layer[id] = el('g', faded.has(id) ? { class: 'fade' } : {}, svg)
@@ -689,7 +693,8 @@ export class TownStage {
   /** A stamp, and what a screen reader hears of it. */
   private stamp(x: number, y: number, label: string, heard: string, tone = '') {
     const size = this.compact ? 14 : 16
-    const w = textWidth(label, size) * 1.12 + (this.compact ? 22 : 28)
+    // Capitals in the display face run wider than the reading face textWidth guesses for.
+    const w = textWidth(label, size) * 1.2 + (this.compact ? 22 : 28)
     const h = this.compact ? 28 : 34
     // A long stamp over an outer group stays inside the picture.
     x = Math.max(w / 2 + 4, Math.min(this.g.w - w / 2 - 4, x))
@@ -934,6 +939,7 @@ export class TownStage {
       if (here) b.setAttribute('aria-current', 'step')
       else b.removeAttribute('aria-current')
       b.classList.toggle('here', here)
+      b.classList.toggle('seen', i < this.current)
     })
     const short = html('span')
     short.setAttribute('aria-hidden', 'true')
@@ -1697,7 +1703,7 @@ export class TownStage {
       this.layer.labels.classList.add('gone')
       for (const [s, cand] of [[left, a], [right, c]] as const) {
         s.g.classList.remove('gone')
-        s.disc.setAttribute('class', 'c' + cand)
+        s.disc.setAttribute('class', 'disc c' + cand)
         s.letter.textContent = LETTER[cand]
         s.letter.setAttribute('class', 'letter duel-letter ' + onClass(cand))
         s.name.textContent = NAME[cand]
@@ -1943,7 +1949,7 @@ function mouthPath(r: number, mood: number) {
 
 function token(x: number, y: number, r: number, c: number, parent: Element, size: number) {
   const g = el('g', {}, parent)
-  el('circle', { cx: x, cy: y, r, class: 'c' + c }, g)
+  el('circle', { cx: x, cy: y, r, class: 'disc c' + c }, g)
   // Two letters (Ma, Me) set a little smaller than one, to stay inside the disc.
   const fit = LETTER[c].length > 1 ? size * 0.8 : size
   const t = text(x, y + fit * 0.36, LETTER[c], 'letter ' + onClass(c), g)
